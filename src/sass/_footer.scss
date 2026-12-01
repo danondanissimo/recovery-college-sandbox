@@ -123,3 +123,14 @@
   transform: scale(1.15); /* Adjust this percentage until it looks right */
   transform-origin: center;
 }
+
+.footer-privacy-policy {
+  width: 100vw;
+  border-top: 1px $secondary-color solid;
+  text-align: center;
+}
+
+.footer-privacy-policy-link {
+  margin-top: 20px;
+  color: $secondary-color;
+}

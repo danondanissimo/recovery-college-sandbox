@@ -740,40 +740,44 @@ header nav a.is-active,
   transform-origin: center;
 }
 
-.team-text {
-  margin-bottom: 30px;
+.footer-privacy-policy {
+  width: 100vw;
+  border-top: 1px white solid;
+  text-align: center;
 }
 
-.team-list {
-  display: flex;
-}
-@media screen and (max-width: 767px) {
-  .team-list {
-    flex-direction: column;
-    align-items: center;
-  }
-}
-@media screen and (min-width: 768px) {
-  .team-list {
-    flex-wrap: wrap;
-    gap: 15px;
-    justify-content: center;
-  }
+.footer-privacy-policy-link {
+  margin-top: 20px;
+  color: white;
 }
 
 .team-list-item {
+  margin-top: 15px;
+}
+
+.team-list-item-header {
+  padding: 20px 0px;
+}
+
+.team-list-item-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+@media screen and (min-width: 1200px) {
+  .team-list-item-group {
+    justify-content: left;
+  }
+}
+
+.team-list-item-group-member {
   max-width: 200px;
   border: 2px solid gray;
   border-radius: 5px;
 }
 
-@media screen and (max-width: 767px) {
-  .team-list-item:not(:last-child) {
-    margin-bottom: 10px;
-  }
-}
-
-.team-list-item-image {
+.team-list-item-group-member-image {
   width: 200px;
   height: 200px; /* Forces a fixed square height */
   -o-object-fit: cover;
@@ -783,14 +787,14 @@ header nav a.is-active,
   display: block;
 }
 
-.team-list-item-name,
-.team-list-item-position {
+.team-list-item-group-member-name,
+.team-list-item-group-member-position {
   display: block;
   text-align: center;
   margin: auto;
 }
 
-.team-list-item-name {
+.team-list-item-group-member-name {
   font-weight: bold;
 }
 
@@ -1190,4 +1194,21 @@ header nav a.is-active,
   background-color: #581c87; /* Darker purple on hover */
   color: #ffffff;
   text-decoration: underline;
+}
+
+.privacy-policy-list {
+  list-style-type: circle;
+}
+
+.privacy-policy-text,
+.privacy-policy-list-item {
+  font-weight: 400;
+  font-family: "Plus Jakarta Serif", serif;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+.privacy-policy-list {
+  padding-left: 1.5rem; /* steps the bullets and text to the right */
+  list-style-position: outside; /* keeps wrapped lines aligned with the text, not under the bullet */
 }/*# sourceMappingURL=index.css.map */
