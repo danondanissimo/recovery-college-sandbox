@@ -14,6 +14,7 @@ export default defineConfig({
         news: resolve(__dirname, 'src/news.html'),
         meetTheTeam: resolve(__dirname, 'src/meet-the-team.html'),
         workshops: resolve(__dirname, 'src/workshops.html'),
+        privacyPolicy: resolve(__dirname, 'src/privacy-policy.html'),
       },
     },
   },
