@@ -79,7 +79,6 @@
 // }
 
 // document.addEventListener('DOMContentLoaded', loadTeam);
-
 async function loadTeam() {
   const listElement = document.getElementById('team-list');
   const introElement = document.getElementById('team-intro-text');
