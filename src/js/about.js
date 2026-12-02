@@ -237,7 +237,7 @@ function getYouTubeEmbedUrl(url) {
   if (!aboutSection) return;
 
   const sheetApiUrl =
-    'https://script.google.com/macros/s/AKfycbz6HRX3T88PGyl9mqBhTzElrcfVh-tEKD0a4eTZZmvZzfHfJkSOqhWiFaEQ9dTTzFbMfA/exec?sheet=AboutUs';
+    'https://script.google.com/macros/s/AKfycbzn1j7tWImaHdYbjYwzmT1R2UHOLnBlhABqtluVAE594Acn_BCaedlw9sGPe0gDkxPISg/exec?sheet=AboutUs';
   const cacheKey = 'recovery_college_about_us_cache';
 
   // Helper function to render the data into the DOM

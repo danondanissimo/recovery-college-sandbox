@@ -545,10 +545,13 @@ header nav a.is-active,
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
-  text-align: justify;
-  text-indent: 2em;
+  text-align: left;
+  text-indent: 0;
   margin: 30px auto;
   max-width: 1000px;
+}
+.about .about-description a {
+  text-indent: 0;
 }
 @media screen and (min-width: 768px) {
   .about .about-description {
