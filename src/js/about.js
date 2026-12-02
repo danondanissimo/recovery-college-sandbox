@@ -219,13 +219,55 @@
 //     }
 //   }
 // })();
-
 function getYouTubeEmbedUrl(url) {
   if (!url) return '';
   const regExp =
     /(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/;
   const match = url.trim().match(regExp);
   return match ? `https://www.youtube.com/embed/${match[1]}?enablejsapi=1` : '';
+}
+
+function formatAboutHtml(rawHtml) {
+  if (!rawHtml) return '';
+
+  const lines = rawHtml.split(/<br\s*\/?>/i);
+  const output = [];
+  let inList = false;
+
+  const closeList = () => {
+    if (inList) {
+      output.push('</ul>');
+      inList = false;
+    }
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    const bulletMatch = line.match(/^(?:<strong>)?•\s*(.+)$/i);
+
+    if (bulletMatch) {
+      if (!inList) {
+        output.push('<ul class="about-bullet-list">');
+        inList = true;
+      }
+      let itemContent = bulletMatch[1].trim();
+      if (
+        line.toLowerCase().startsWith('<strong>') &&
+        !itemContent.includes('</strong>')
+      ) {
+        itemContent += '</strong>';
+      }
+      output.push(`<li>${itemContent}</li>`);
+    } else {
+      closeList();
+      if (line.length > 0) {
+        output.push(`<p>${line}</p>`);
+      }
+    }
+  }
+
+  closeList();
+  return output.join('');
 }
 
 (async function initAboutSection() {
@@ -242,7 +284,7 @@ function getYouTubeEmbedUrl(url) {
 
   // Helper function to render the data into the DOM
   function renderContent(data) {
-    console.log('[AboutUs] Rendering data object:', data);
+    // console.log('[AboutUs] Rendering data object:', data);
 
     // 1. Collect dynamic YouTube video keys & handle Custom Video Slider
     const videoUrls = [];
@@ -255,7 +297,7 @@ function getYouTubeEmbedUrl(url) {
       }
     });
 
-    console.log('[AboutUs] Extracted video URLs:', videoUrls);
+    // console.log('[AboutUs] Extracted video URLs:', videoUrls);
 
     const track = document.getElementById('custom-video-track');
     if (videoSliderContainer && track && videoUrls.length > 0) {
@@ -264,9 +306,9 @@ function getYouTubeEmbedUrl(url) {
       track.innerHTML = videoUrls
         .map((url, index) => {
           const embedUrl = getYouTubeEmbedUrl(url);
-          console.log(
-            `[AboutUs] Video index ${index}: raw URL="${url}" -> embed URL="${embedUrl}"`
-          );
+          // console.log(
+          //   `[AboutUs] Video index ${index}: raw URL="${url}" -> embed URL="${embedUrl}"`
+          // );
           if (!embedUrl) return '';
           return `
           <div class="custom-video-slide ${index === 0 ? 'active' : ''}" data-index="${index}">
@@ -332,10 +374,10 @@ function getYouTubeEmbedUrl(url) {
       );
     }
 
-    // 2. Populate and show Text Paragraph if available
+    // 2. Populate and show Text Container if available
     if (textEl && data['description_text']) {
       textEl.style.display = 'block';
-      textEl.innerHTML = data['description_text'];
+      textEl.innerHTML = formatAboutHtml(data['description_text']);
     }
 
     // 3. Collect dynamic photo keys & handle Photo Swiper
@@ -392,7 +434,7 @@ function getYouTubeEmbedUrl(url) {
   if (cachedData) {
     try {
       const parsedCache = JSON.parse(cachedData);
-      console.log('[AboutUs] Loaded data from localStorage cache.');
+      // console.log('[AboutUs] Loaded data from localStorage cache.');
       renderContent(parsedCache);
       hasDisplayedCache = true;
     } catch (e) {
@@ -408,10 +450,10 @@ function getYouTubeEmbedUrl(url) {
   }
 
   try {
-    console.log('[AboutUs] Fetching fresh data from Apps Script...');
+    // console.log('[AboutUs] Fetching fresh data from Apps Script...');
     const response = await fetch(sheetApiUrl);
     const rows = await response.json();
-    console.log('[AboutUs] Raw rows received from sheet:', rows);
+    // console.log('[AboutUs] Raw rows received from sheet:', rows);
 
     const data = {};
     rows.forEach(row => {
@@ -424,7 +466,7 @@ function getYouTubeEmbedUrl(url) {
       }
     });
 
-    console.log('[AboutUs] Processed data map:', data);
+    // console.log('[AboutUs] Processed data map:', data);
 
     localStorage.setItem(cacheKey, JSON.stringify(data));
 
