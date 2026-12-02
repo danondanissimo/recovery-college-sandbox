@@ -248,14 +248,19 @@ function formatAboutHtml(rawHtml, baseClass = 'about-text') {
   const listClass = `${baseClass}-list`;
   const listItemClass = `${baseClass}-list-item`;
 
+  // Cascading contact list classes matching your footer structure
+  const contactListClass = `${listClass} ${listClass}-contacts`;
+  const contactItemClass = `${listItemClass} ${listClass}-contacts-item`;
+  const contactLinkClass = `${listClass}-contacts-item-link`;
+
   const lines = rawHtml.split(/<br\s*\/?>/i);
   const output = [];
-  let inList = false;
+  let listType = null; // null | 'bullets' | 'contacts'
 
   const closeList = () => {
-    if (inList) {
+    if (listType) {
       output.push('</ul>');
-      inList = false;
+      listType = null;
     }
   };
 
@@ -263,14 +268,41 @@ function formatAboutHtml(rawHtml, baseClass = 'about-text') {
     const line = rawLine.trim();
     if (!line || line === '<strong></strong>') continue;
 
+    // Strip tags temporarily to detect plain "Email:" or "Phone:" lines cleanly
+    const plainText = line.replace(/<[^>]+>/g, '').trim();
+    const emailMatch = plainText.match(/^Email:\s*([^\s]+@[^\s]+)$/i);
+    const phoneMatch = plainText.match(/^Phone:\s*([+\d\s()-]+)$/i);
+
     const bulletMatch = line.match(
       /^(?:<strong>\s*)?(?:•|-|–|—)\s*(?:<\/strong>\s*)?(.+)$/i
     );
 
-    if (bulletMatch) {
-      if (!inList) {
+    if (emailMatch) {
+      if (listType !== 'contacts') {
+        closeList();
+        output.push(`<ul class="${contactListClass}">`);
+        listType = 'contacts';
+      }
+      const email = emailMatch[1].trim();
+      output.push(
+        `<li class="${contactItemClass}">Email: <a class="${contactLinkClass}" href="mailto:${email}">${email}</a></li>`
+      );
+    } else if (phoneMatch) {
+      if (listType !== 'contacts') {
+        closeList();
+        output.push(`<ul class="${contactListClass}">`);
+        listType = 'contacts';
+      }
+      const displayPhone = phoneMatch[1].trim();
+      const dialPhone = displayPhone.replace(/[^\d+]/g, '');
+      output.push(
+        `<li class="${contactItemClass}">Phone: <a class="${contactLinkClass}" href="tel:${dialPhone}">${displayPhone}</a></li>`
+      );
+    } else if (bulletMatch) {
+      if (listType !== 'bullets') {
+        closeList();
         output.push(`<ul class="${listClass}">`);
-        inList = true;
+        listType = 'bullets';
       }
 
       let itemContent = bulletMatch[1].trim();
