@@ -563,6 +563,19 @@ header nav a.is-active,
     font-size: 20px;
   }
 }
+.about .about-description-list {
+  list-style-type: circle;
+}
+.about .about-description-list-item {
+  font-weight: 400;
+  font-family: "Plus Jakarta Serif", serif;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+.about .about-description-list {
+  padding-left: 1.5rem; /* steps the bullets and text to the right */
+  list-style-position: outside; /* keeps wrapped lines aligned with the text, not under the bullet */
+}
 .about .about-slider {
   width: 100%;
   max-width: 1000px;

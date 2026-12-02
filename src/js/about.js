@@ -227,8 +227,26 @@ function getYouTubeEmbedUrl(url) {
   return match ? `https://www.youtube.com/embed/${match[1]}?enablejsapi=1` : '';
 }
 
-function formatAboutHtml(rawHtml) {
+function getBaseClassName(element) {
+  if (!element || !element.classList || element.classList.length === 0) {
+    return 'about-text';
+  }
+  // Ignore utility/state classes if present, otherwise use the first class
+  const ignored = new Set(['active', 'visible', 'hidden', 'loaded']);
+  for (const cls of element.classList) {
+    if (!ignored.has(cls)) {
+      return cls;
+    }
+  }
+  return 'about-text';
+}
+
+function formatAboutHtml(rawHtml, baseClass = 'about-text') {
   if (!rawHtml) return '';
+
+  const paragraphClass = `${baseClass}-paragraph`;
+  const listClass = `${baseClass}-list`;
+  const listItemClass = `${baseClass}-list-item`;
 
   const lines = rawHtml.split(/<br\s*\/?>/i);
   const output = [];
@@ -243,26 +261,32 @@ function formatAboutHtml(rawHtml) {
 
   for (const rawLine of lines) {
     const line = rawLine.trim();
-    const bulletMatch = line.match(/^(?:<strong>)?•\s*(.+)$/i);
+    if (!line || line === '<strong></strong>') continue;
+
+    const bulletMatch = line.match(
+      /^(?:<strong>\s*)?(?:•|-|–|—)\s*(?:<\/strong>\s*)?(.+)$/i
+    );
 
     if (bulletMatch) {
       if (!inList) {
-        output.push('<ul class="about-bullet-list">');
+        output.push(`<ul class="${listClass}">`);
         inList = true;
       }
+
       let itemContent = bulletMatch[1].trim();
+
       if (
-        line.toLowerCase().startsWith('<strong>') &&
-        !itemContent.includes('</strong>')
+        /^<strong>/i.test(line) &&
+        !/^<strong>/i.test(itemContent) &&
+        /<\/strong>/i.test(itemContent)
       ) {
-        itemContent += '</strong>';
+        itemContent = `<strong>${itemContent}`;
       }
-      output.push(`<li>${itemContent}</li>`);
+
+      output.push(`<li class="${listItemClass}">${itemContent}</li>`);
     } else {
       closeList();
-      if (line.length > 0) {
-        output.push(`<p>${line}</p>`);
-      }
+      output.push(`<p class="${paragraphClass}">${line}</p>`);
     }
   }
 
@@ -282,10 +306,7 @@ function formatAboutHtml(rawHtml) {
     'https://script.google.com/macros/s/AKfycbzn1j7tWImaHdYbjYwzmT1R2UHOLnBlhABqtluVAE594Acn_BCaedlw9sGPe0gDkxPISg/exec?sheet=AboutUs';
   const cacheKey = 'recovery_college_about_us_cache';
 
-  // Helper function to render the data into the DOM
   function renderContent(data) {
-    // console.log('[AboutUs] Rendering data object:', data);
-
     // 1. Collect dynamic YouTube video keys & handle Custom Video Slider
     const videoUrls = [];
     Object.keys(data).forEach(key => {
@@ -297,8 +318,6 @@ function formatAboutHtml(rawHtml) {
       }
     });
 
-    // console.log('[AboutUs] Extracted video URLs:', videoUrls);
-
     const track = document.getElementById('custom-video-track');
     if (videoSliderContainer && track && videoUrls.length > 0) {
       videoSliderContainer.style.display = 'block';
@@ -306,9 +325,6 @@ function formatAboutHtml(rawHtml) {
       track.innerHTML = videoUrls
         .map((url, index) => {
           const embedUrl = getYouTubeEmbedUrl(url);
-          // console.log(
-          //   `[AboutUs] Video index ${index}: raw URL="${url}" -> embed URL="${embedUrl}"`
-          // );
           if (!embedUrl) return '';
           return `
           <div class="custom-video-slide ${index === 0 ? 'active' : ''}" data-index="${index}">
@@ -320,7 +336,6 @@ function formatAboutHtml(rawHtml) {
         })
         .join('');
 
-      // Setup lightweight custom controls
       const prevBtn = videoSliderContainer.querySelector(
         '.video-swiper-button-prev'
       );
@@ -376,8 +391,9 @@ function formatAboutHtml(rawHtml) {
 
     // 2. Populate and show Text Container if available
     if (textEl && data['description_text']) {
+      const baseClass = getBaseClassName(textEl);
       textEl.style.display = 'block';
-      textEl.innerHTML = formatAboutHtml(data['description_text']);
+      textEl.innerHTML = formatAboutHtml(data['description_text'], baseClass);
     }
 
     // 3. Collect dynamic photo keys & handle Photo Swiper
@@ -419,7 +435,6 @@ function formatAboutHtml(rawHtml) {
     }
   }
 
-  // Check if we have cached data to display *instantly*
   const cachedData = localStorage.getItem(cacheKey);
   let hasDisplayedCache = false;
 
@@ -434,7 +449,6 @@ function formatAboutHtml(rawHtml) {
   if (cachedData) {
     try {
       const parsedCache = JSON.parse(cachedData);
-      // console.log('[AboutUs] Loaded data from localStorage cache.');
       renderContent(parsedCache);
       hasDisplayedCache = true;
     } catch (e) {
@@ -450,10 +464,8 @@ function formatAboutHtml(rawHtml) {
   }
 
   try {
-    // console.log('[AboutUs] Fetching fresh data from Apps Script...');
     const response = await fetch(sheetApiUrl);
     const rows = await response.json();
-    // console.log('[AboutUs] Raw rows received from sheet:', rows);
 
     const data = {};
     rows.forEach(row => {
@@ -465,8 +477,6 @@ function formatAboutHtml(rawHtml) {
         data[cleanKey] = cleanVal;
       }
     });
-
-    // console.log('[AboutUs] Processed data map:', data);
 
     localStorage.setItem(cacheKey, JSON.stringify(data));
 
