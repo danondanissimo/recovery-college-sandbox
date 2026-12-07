@@ -248,7 +248,7 @@ async function loadNoticeboard() {
 
   const cacheKey = 'recovery_college_noticeboard_cache';
   const endpointUrl =
-    'https://script.google.com/macros/s/AKfycbz6HRX3T88PGyl9mqBhTzElrcfVh-tEKD0a4eTZZmvZzfHfJkSOqhWiFaEQ9dTTzFbMfA/exec?sheet=Noticeboard';
+    'https://script.google.com/macros/s/AKfycbyoG4KOSaliTZ5tWNmC7rHD2CseM3haEetCFZTLwAlw8Dck6iTe-5PZEA0ekoHB0iGqpA/exec?sheet=Noticeboard';
 
   // Helper function to safely escape HTML special characters
   function escapeHtml(text) {

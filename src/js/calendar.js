@@ -202,7 +202,9 @@ const calendarTitles = {
   online: 'Online',
 };
 
-// Add Google Drive PDF links mapping here
+const TIMETABLES_URL =
+  '{"carlow":"https://recoverycollegese501-my.sharepoint.com/:b:/g/personal/admin_recoverycollegesoutheast_com/IQAKWFUu47ObS6eiMkD6FCWcARKZknvO7TvWbn8dOwpK-Z0?e=II17vM","kilkenny":"https://recoverycollegese501-my.sharepoint.com/:b:/g/personal/admin_recoverycollegesoutheast_com/IQBQy2RrDAjKQ58xRym_dRT4ASkMgzHm8N24NrUGUqsxK0w?e=FSDniF","wexford":"https://recoverycollegese501-my.sharepoint.com/:b:/g/personal/admin_recoverycollegesoutheast_com/IQCAnwubRQxdSILwDbm-1WiuASOvxwcQH48b59XO8yM6KCc?e=5Lweh9","south-tipperary":"https://recoverycollegese501-my.sharepoint.com/:b:/g/personal/admin_recoverycollegesoutheast_com/IQALd2blQfRtSasL8LFe8pU4Ab42u0CyVObkkQkEv-lHmm0?e=vpsjY2","waterford":"https://recoverycollegese501-my.sharepoint.com/:b:/g/personal/admin_recoverycollegesoutheast_com/IQCRArhmWDi2RK98YZ_0AfrlAUOTP5fa6PrMkhsi0R4fX8Q?e=EHfUqa","online":"https://recoverycollegese501-my.sharepoint.com/:b:/g/personal/admin_recoverycollegesoutheast_com/IQBsrTKDbZ-4SZQ3b0Wt8XIHAfd_GLXRPWXAKFchLYOh-Es?e=OAFuIX"}';
+
 const timetableLinks = {
   carlow:
     'https://recoverycollegese501-my.sharepoint.com/:b:/g/personal/admin_recoverycollegesoutheast_com/IQAKWFUu47ObS6eiMkD6FCWcARKZknvO7TvWbn8dOwpK-Z0?e=II17vM',
@@ -217,6 +219,30 @@ const timetableLinks = {
   online:
     'https://recoverycollegese501-my.sharepoint.com/:b:/g/personal/admin_recoverycollegesoutheast_com/IQBsrTKDbZ-4SZQ3b0Wt8XIHAfd_GLXRPWXAKFchLYOh-Es?e=OAFuIX',
 };
+
+async function loadTimetableLinks() {
+  try {
+    const response = await fetch(TIMETABLES_URL);
+    console.log(timeTableLinks);
+    if (!response.ok) return;
+
+    const data = await response.json();
+
+    // Update existing keys or add new ones without wiping fallbacks if a value is blank
+    for (const [key, url] of Object.entries(data)) {
+      if (url) {
+        timetableLinks[key] = url;
+      }
+    }
+
+    // IMPORTANT: Call whatever function in calendar.js renders or updates the links on the page!
+    // e.g. renderTimetableLinks();
+  } catch (err) {
+    console.warn('Using fallback timetable links:', err);
+  }
+}
+
+loadTimetableLinks();
 
 export function initCalendar() {
   const calendarEl = document.getElementById('calendar');

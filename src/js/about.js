@@ -335,7 +335,7 @@ function formatAboutHtml(rawHtml, baseClass = 'about-text') {
   if (!aboutSection) return;
 
   const sheetApiUrl =
-    'https://script.google.com/macros/s/AKfycbzn1j7tWImaHdYbjYwzmT1R2UHOLnBlhABqtluVAE594Acn_BCaedlw9sGPe0gDkxPISg/exec?sheet=AboutUs';
+    'https://script.google.com/macros/s/AKfycbyoG4KOSaliTZ5tWNmC7rHD2CseM3haEetCFZTLwAlw8Dck6iTe-5PZEA0ekoHB0iGqpA/exec?sheet=AboutUs';
   const cacheKey = 'recovery_college_about_us_cache';
 
   function renderContent(data) {

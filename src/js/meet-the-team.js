@@ -86,7 +86,7 @@ async function loadTeam() {
 
   const cacheKey = 'recovery_college_team_cache';
   const sheetApiUrl =
-    'https://script.google.com/macros/s/AKfycbz6HRX3T88PGyl9mqBhTzElrcfVh-tEKD0a4eTZZmvZzfHfJkSOqhWiFaEQ9dTTzFbMfA/exec?sheet=Meet%20the%20Team';
+    'https://script.google.com/macros/s/AKfycbyoG4KOSaliTZ5tWNmC7rHD2CseM3haEetCFZTLwAlw8Dck6iTe-5PZEA0ekoHB0iGqpA/exec?sheet=Meet%20the%20Team';
 
   // Helper function to render data into the DOM
   function renderTeam(data) {
