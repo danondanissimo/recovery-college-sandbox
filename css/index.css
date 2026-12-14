@@ -435,7 +435,7 @@ header nav a.is-active,
 }
 
 .mail-list {
-  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
+  background: linear-gradient(rgba(42, 123, 155, 0.8), rgba(42, 123, 155, 0.8));
 }
 
 .mail-list-link {
