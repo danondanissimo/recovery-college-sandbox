@@ -43,15 +43,15 @@ document.addEventListener('DOMContentLoaded', () => {
   initCalendar();
 
   // 3. Highlight active menu links
-  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-  document
-    .querySelectorAll('header nav a, .header a, .mobile-menu-item-link')
-    .forEach(link => {
-      const linkPath = link.getAttribute('href')?.split('/').pop();
-      if (linkPath === currentPath) {
-        link.classList.add('is-active');
-      }
-    });
+  // const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+  // document
+  //   .querySelectorAll('header nav a, .header a, .mobile-menu-item-link')
+  //   .forEach(link => {
+  //     const linkPath = link.getAttribute('href')?.split('/').pop();
+  //     if (linkPath === currentPath) {
+  //       link.classList.add('is-active');
+  //     }
+  //   });
 
   // 4. Safely load SVG map if element exists on current page
   const mapElement = document.getElementById('ireland-map');
