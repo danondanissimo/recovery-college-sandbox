@@ -172,7 +172,6 @@
 //     calendar.render();
 //   }
 // }
-
 import { Calendar } from 'fullcalendar';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import googleCalendarPlugin from '@fullcalendar/google-calendar';
@@ -203,7 +202,7 @@ const calendarTitles = {
 };
 
 const TIMETABLES_URL =
-  '{"carlow":"https://recoverycollegese501-my.sharepoint.com/:b:/g/personal/admin_recoverycollegesoutheast_com/IQAKWFUu47ObS6eiMkD6FCWcARKZknvO7TvWbn8dOwpK-Z0?e=II17vM","kilkenny":"https://recoverycollegese501-my.sharepoint.com/:b:/g/personal/admin_recoverycollegesoutheast_com/IQBQy2RrDAjKQ58xRym_dRT4ASkMgzHm8N24NrUGUqsxK0w?e=FSDniF","wexford":"https://recoverycollegese501-my.sharepoint.com/:b:/g/personal/admin_recoverycollegesoutheast_com/IQCAnwubRQxdSILwDbm-1WiuASOvxwcQH48b59XO8yM6KCc?e=5Lweh9","south-tipperary":"https://recoverycollegese501-my.sharepoint.com/:b:/g/personal/admin_recoverycollegesoutheast_com/IQALd2blQfRtSasL8LFe8pU4Ab42u0CyVObkkQkEv-lHmm0?e=vpsjY2","waterford":"https://recoverycollegese501-my.sharepoint.com/:b:/g/personal/admin_recoverycollegesoutheast_com/IQCRArhmWDi2RK98YZ_0AfrlAUOTP5fa6PrMkhsi0R4fX8Q?e=EHfUqa","online":"https://recoverycollegese501-my.sharepoint.com/:b:/g/personal/admin_recoverycollegesoutheast_com/IQBsrTKDbZ-4SZQ3b0Wt8XIHAfd_GLXRPWXAKFchLYOh-Es?e=OAFuIX"}';
+  'https://script.google.com/macros/s/AKfycbyoG4KOSaliTZ5tWNmC7rHD2CseM3haEetCFZTLwAlw8Dck6iTe-5PZEA0ekoHB0iGqpA/exec?sheet=Timetables';
 
 const timetableLinks = {
   carlow:
@@ -220,25 +219,56 @@ const timetableLinks = {
     'https://recoverycollegese501-my.sharepoint.com/:b:/g/personal/admin_recoverycollegesoutheast_com/IQBsrTKDbZ-4SZQ3b0Wt8XIHAfd_GLXRPWXAKFchLYOh-Es?e=OAFuIX',
 };
 
+function getSelectedCounty() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const rawCounty = urlParams.get('county');
+  return rawCounty && calendarIds[rawCounty] ? rawCounty : 'carlow';
+}
+
+function syncTimetableLink() {
+  const timetableLinkEl = document.getElementById('timetable-download-link');
+  if (!timetableLinkEl) return;
+
+  const currentSelection = getSelectedCounty();
+  const href = timetableLinks[currentSelection];
+
+  if (href) {
+    timetableLinkEl.href = href;
+    timetableLinkEl.setAttribute(
+      'aria-label',
+      `Download ${calendarTitles[currentSelection]} PDF timetable (opens in a new tab)`
+    );
+    timetableLinkEl.style.display = 'inline-block';
+  } else {
+    timetableLinkEl.style.display = 'none';
+  }
+}
+
 async function loadTimetableLinks() {
+  if (!TIMETABLES_URL) {
+    syncTimetableLink();
+    return;
+  }
+
   try {
     const response = await fetch(TIMETABLES_URL);
-    console.log(timeTableLinks);
-    if (!response.ok) return;
+    if (!response.ok) {
+      syncTimetableLink();
+      return;
+    }
 
     const data = await response.json();
 
-    // Update existing keys or add new ones without wiping fallbacks if a value is blank
     for (const [key, url] of Object.entries(data)) {
       if (url) {
         timetableLinks[key] = url;
       }
     }
 
-    // IMPORTANT: Call whatever function in calendar.js renders or updates the links on the page!
-    // e.g. renderTimetableLinks();
+    syncTimetableLink();
   } catch (err) {
     console.warn('Using fallback timetable links:', err);
+    syncTimetableLink();
   }
 }
 
@@ -247,30 +277,15 @@ loadTimetableLinks();
 export function initCalendar() {
   const calendarEl = document.getElementById('calendar');
   const titleEl = document.getElementById('calendar-title');
-  const timetableLinkEl = document.getElementById('timetable-download-link'); // Target the link
 
   if (calendarEl) {
-    const urlParams = new URLSearchParams(window.location.search);
-    const rawCounty = urlParams.get('county');
-
-    const currentSelection =
-      rawCounty && calendarIds[rawCounty] ? rawCounty : 'carlow';
+    const currentSelection = getSelectedCounty();
 
     if (titleEl) {
       titleEl.textContent = `${calendarTitles[currentSelection]} Workshops`;
     }
 
-    // Set dynamic PDF download link & accessibility label
-    if (timetableLinkEl && timetableLinks[currentSelection]) {
-      timetableLinkEl.href = timetableLinks[currentSelection];
-      timetableLinkEl.setAttribute(
-        'aria-label',
-        `Download ${calendarTitles[currentSelection]} PDF timetable (opens in a new tab)`
-      );
-      timetableLinkEl.style.display = 'inline-block';
-    } else if (timetableLinkEl) {
-      timetableLinkEl.style.display = 'none';
-    }
+    syncTimetableLink();
 
     const calendarId = calendarIds[currentSelection];
     const isMobile = window.innerWidth < 768;
