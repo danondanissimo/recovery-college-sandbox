@@ -75,6 +75,9 @@
 
   &[aria-current='page'] {
     font-size: 30px;
+    text-decoration: underline;
+    text-underline-offset: 8px;
+    text-decoration-thickness: 4px;
 
     &::before {
       content: '';
@@ -82,8 +85,8 @@
       right: calc(100% + 10px);
       top: 50%;
       transform: translateY(-50%) rotate(90deg);
-      width: 20px;
-      height: 20px;
+      width: 28px;
+      height: 28px;
       background-color: currentColor;
       -webkit-mask: url('../src/images/icons/hand-pointer-svgrepo-com.svg')
         center / contain no-repeat;
