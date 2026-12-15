@@ -66,10 +66,31 @@
 }
 
 .desktop-menu-item-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
   color: $secondary-color;
   font-size: 26px;
-  text-shadow: 1px 1px 4px $main-color;
   font-weight: 600;
+
+  &[aria-current='page'] {
+    font-size: 30px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      right: calc(100% + 10px);
+      top: 50%;
+      transform: translateY(-50%) rotate(90deg);
+      width: 20px;
+      height: 20px;
+      background-color: currentColor;
+      -webkit-mask: url('../src/images/icons/hand-pointer-svgrepo-com.svg')
+        center / contain no-repeat;
+      mask: url('../src/images/icons/hand-pointer-svgrepo-com.svg') center /
+        contain no-repeat;
+    }
+  }
 }
 
 .desktop-menu-item-link:active {

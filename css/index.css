@@ -223,10 +223,27 @@ header nav a.is-active,
 }
 
 .desktop-menu-item-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
   color: white;
   font-size: 26px;
-  text-shadow: 1px 1px 4px #2a7b9b;
   font-weight: 600;
+}
+.desktop-menu-item-link[aria-current=page] {
+  font-size: 30px;
+}
+.desktop-menu-item-link[aria-current=page]::before {
+  content: "";
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  -webkit-mask: url("../src/images/icons/hand-pointer-svgrepo-com.svg") center/contain no-repeat;
+  mask: url("../src/images/icons/hand-pointer-svgrepo-com.svg") center/contain no-repeat;
 }
 
 .desktop-menu-item-link:active {
