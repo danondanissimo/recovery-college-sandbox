@@ -179,13 +179,16 @@ header nav a.is-active,
 }
 @media screen and (min-width: 1200px) {
   .header-container {
-    padding: 10px;
+    padding: 10px 38px;
   }
 }
 
 .header-navigation {
   display: flex;
-  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
 }
 
 .logo {
@@ -194,6 +197,7 @@ header nav a.is-active,
   font-weight: bold;
   margin-right: auto;
   display: flex;
+  flex-shrink: 0;
 }
 
 .logo-icon {
@@ -212,8 +216,9 @@ header nav a.is-active,
 
 .desktop-menu-list {
   display: flex;
-  gap: 55px;
+  gap: clamp(20px, 2.5vw, 48px);
   align-items: center;
+  min-width: 0;
 }
 @media screen and (max-width: 1199px) {
   .desktop-menu-list {
@@ -226,15 +231,15 @@ header nav a.is-active,
   display: inline-flex;
   align-items: center;
   color: white;
-  font-size: 26px;
+  font-size: clamp(18px, 1.5vw, 26px);
   font-weight: 600;
+  white-space: nowrap;
 }
 .desktop-menu-item-link[aria-current=page] {
   background-color: white;
   border-radius: 4px;
   color: #2a7b9b;
   padding: 6px 14px;
-  margin: -6px -14px;
 }
 
 .desktop-menu-item-link:active {
@@ -244,6 +249,9 @@ header nav a.is-active,
 
 .menu-button-open {
   display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   padding: 0;
   width: 40px;
   height: 40px;
@@ -672,6 +680,12 @@ header nav a.is-active,
     gap: 40px;
   }
 }
+@media screen and (min-width: 1200px) {
+  .footer-container {
+    padding: 35px 38px;
+  }
+}
+
 @media screen and (min-width: 768px) {
   .footer-contacts {
     margin-bottom: 35px;
