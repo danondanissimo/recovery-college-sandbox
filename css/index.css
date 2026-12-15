@@ -167,7 +167,6 @@ header nav a.is-active,
 
 .header {
   background: #2a7b9b;
-  background: linear-gradient(90deg, rgb(42, 123, 155) 25%, rgb(245, 245, 245) 100%);
 }
 
 .header-container {
@@ -231,22 +230,11 @@ header nav a.is-active,
   font-weight: 600;
 }
 .desktop-menu-item-link[aria-current=page] {
-  font-size: 30px;
-  text-decoration: underline;
-  text-underline-offset: 8px;
-  text-decoration-thickness: 4px;
-}
-.desktop-menu-item-link[aria-current=page]::before {
-  content: "";
-  position: absolute;
-  right: calc(100% + 10px);
-  top: 50%;
-  transform: translateY(-50%) rotate(90deg);
-  width: 28px;
-  height: 28px;
-  background-color: currentColor;
-  -webkit-mask: url("../src/images/icons/hand-pointer-svgrepo-com.svg") center/contain no-repeat;
-  mask: url("../src/images/icons/hand-pointer-svgrepo-com.svg") center/contain no-repeat;
+  background-color: white;
+  border-radius: 4px;
+  color: #2a7b9b;
+  padding: 6px 14px;
+  margin: -6px -14px;
 }
 
 .desktop-menu-item-link:active {

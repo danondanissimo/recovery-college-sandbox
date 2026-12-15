@@ -1,10 +1,11 @@
 .header {
   background: $main-color;
-  background: linear-gradient(
-    90deg,
-    rgba(42, 123, 155, 1) 25%,
-    rgba(245, 245, 245, 1) 100%
-  );
+
+  // background: linear-gradient(
+  //   90deg,
+  //   rgba(42, 123, 155, 1) 25%,
+  //   rgba(245, 245, 245, 1) 100%
+  // );
   // box-shadow: 0 0 10px 5px rgba(0, 0, 0, 0.3);
 
   // max-width: $min-mobile-width; //temporary
@@ -74,25 +75,25 @@
   font-weight: 600;
 
   &[aria-current='page'] {
-    font-size: 30px;
-    text-decoration: underline;
-    text-underline-offset: 8px;
-    text-decoration-thickness: 4px;
-
-    &::before {
-      content: '';
-      position: absolute;
-      right: calc(100% + 10px);
-      top: 50%;
-      transform: translateY(-50%) rotate(90deg);
-      width: 28px;
-      height: 28px;
-      background-color: currentColor;
-      -webkit-mask: url('../src/images/icons/hand-pointer-svgrepo-com.svg')
-        center / contain no-repeat;
-      mask: url('../src/images/icons/hand-pointer-svgrepo-com.svg') center /
-        contain no-repeat;
-    }
+    background-color: $secondary-color;
+    border-radius: 4px;
+    color: $main-color;
+    padding: 6px 14px;
+    margin: -6px -14px;
+    // &::before {
+    //   content: '';
+    //   position: absolute;
+    //   right: calc(100% + 10px);
+    //   top: 50%;
+    //   transform: translateY(-50%) rotate(90deg);
+    //   width: 28px;
+    //   height: 28px;
+    //   background-color: currentColor;
+    //   -webkit-mask: url('../src/images/icons/hand-pointer-svgrepo-com.svg')
+    //     center / contain no-repeat;
+    //   mask: url('../src/images/icons/hand-pointer-svgrepo-com.svg') center /
+    //     contain no-repeat;
+    // }
   }
 }
 
